@@ -66,11 +66,14 @@ R82       | yes
 
 
 [countertops]
-# Code    | Countertop 26" in stock | Island 36" in stock | Island 52" in stock
+# Code    | Countertop 26" in stock | Island 36" in stock | Island 52" in stock | Name (optional)
 # PHOTOS: 1 per color in images/Countertops/web/<code>.jpg
 T2011     | yes | no  | no
 T307      | no | no  | yes
 T392      | yes | yes | yes
+T9862     | yes | yes | yes | Cloud Mist
+T071      | yes | yes | yes | Snow Silk
+T9813     | yes | yes | yes | Golden Glacier
 
 
 [baseboards]

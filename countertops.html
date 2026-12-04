@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Quartz Countertops &amp; Islands | Royal Building Outlets, Merced CA</title>
-<meta name="description" content="Quartz countertops and kitchen islands in T2011, T307 and T392. Royal Building Outlets, Merced, CA.">
+<meta name="description" content="Quartz countertops and kitchen islands in a range of white, grey and marble-look colors. Royal Building Outlets, Merced, CA.">
 <link rel="canonical" href="https://www.royalbuildingoutlets.com/countertops.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Royal Building Outlets">
-<meta property="og:title" content="Quartz Countertops &amp; Islands | Royal Building Outlets, Merced CA"><meta property="og:description" content="Quartz countertops and kitchen islands in T2011, T307 and T392. Royal Building Outlets, Merced, CA.">
+<meta property="og:title" content="Quartz Countertops &amp; Islands | Royal Building Outlets, Merced CA"><meta property="og:description" content="Quartz countertops and kitchen islands in a range of white, grey and marble-look colors. Royal Building Outlets, Merced, CA.">
 <meta property="og:url" content="https://www.royalbuildingoutlets.com/countertops.html"><meta property="og:image" content="https://www.royalbuildingoutlets.com/images/Countertops/web/T307.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
 
 <main class="wrap" id="main">
 
-  <section><div class="page-hero" style="background-image:url('images/Countertops/web/T307.jpg')"><div><span class="eyebrow">Kitchen &amp; bath</span><h1 id="ctTitle">Countertops</h1><p>Quartz countertops and kitchen islands in three colors. Pick a color to see it up close.</p></div></div></section>
+  <section><div class="page-hero" style="background-image:url('images/Countertops/web/T307.jpg')"><div><span class="eyebrow">Kitchen &amp; bath</span><h1 id="ctTitle">Countertops</h1><p>Quartz countertops and kitchen islands. Pick a color to see it up close.</p></div></div></section>
 
   <section class="tabs-sec">
     <div class="seg" id="ctseg" role="tablist" aria-label="Countertops or islands">
@@ -97,7 +97,6 @@
     <div class="sec-head"><h2>All colors</h2><p>Countertops and islands come in the same colors.</p></div>
     <div class="grid g4 colorgrid" id="colorgrid"></div>
     <p class="grid-note" data-products-error hidden></p>
-    <p class="grid-note">More colors coming soon.</p>
   </section>
 
   <section class="cta-band" style="--cta-img:url('images/Cabinets/banner.jpg')">
@@ -119,7 +118,7 @@
 </div></footer>
 <a class="chat" href="mailto:royalbuildingoutlets@gmail.com" aria-label="Email us at royalbuildingoutlets@gmail.com" title="Email us"></a>
 
-<script src="products.js?v=20261127"></script>
+<script src="products.js?v=20261203"></script>
 <script>
 loadProducts(function (P) {
   var LIST = P ? P.countertops : [];   // countertops and islands come in the same colors
@@ -143,7 +142,7 @@ loadProducts(function (P) {
   LIST.forEach(function (p, i) {
     var c = document.createElement('div');
     c.className = 'card'; c.dataset.i = i;
-    c.innerHTML = '<div class="img sq photo" role="img" aria-label="' + p.code + ' countertop sample" style="background-image:url(\'' + DIR + p.code + '.jpg\')"></div><div class="pfname">' + p.code + '</div>';
+    c.innerHTML = '<div class="img sq photo" role="img" aria-label="' + p.code + (p.name ? ' ' + p.name : '') + ' countertop sample" style="background-image:url(\'' + DIR + p.code + '.jpg\')"></div><div class="pfname">' + p.code + '</div>' + (p.name ? '<div class="pfsub">' + p.name + '</div>' : '');
     grid.appendChild(c);
   });
   var cards = grid.querySelectorAll('.card');
@@ -152,12 +151,12 @@ loadProducts(function (P) {
     var k = KINDS[kind], p = LIST[color];
     img.setAttribute('data-img', 'Large photo: ' + p.code + ' ' + k.photo);
     img.style.backgroundImage = 'url("' + DIR + p.code + '.jpg")'; img.classList.add('photo');
-    document.getElementById('ctCode').textContent = p.code;
+    document.getElementById('ctCode').textContent = p.code + (p.name ? ' · ' + p.name : '');
     document.getElementById('ctTitle').textContent = kind === 'islands' ? 'Islands' : 'Countertops';
     document.getElementById('ctSize').innerHTML = k.sizes(p);
     document.getElementById('ctSizeLabel').textContent = k.label;
     document.getElementById('ctHint').textContent = k.hint;
-    document.getElementById('estimate').href = 'contact.html?topic=' + encodeURIComponent(k.topic) + '&item=' + encodeURIComponent(p.code);
+    document.getElementById('estimate').href = 'contact.html?topic=' + encodeURIComponent(k.topic) + '&item=' + encodeURIComponent(p.code + (p.name ? ' ' + p.name : ''));
     buttons.forEach(function (b) {
       var on = b.dataset.kind === kind;
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on);

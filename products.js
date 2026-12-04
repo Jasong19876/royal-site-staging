@@ -18,7 +18,7 @@
   var ROW = {
     'vinyl':       function (c) { return c[0] && { code: c[0], inStock: stock(c[1]) }; },
     'laminate':    function (c) { return c[0] && { code: c[0], inStock: stock(c[1]) }; },
-    'countertops': function (c) { return c[0] && { code: c[0], counter: stock(c[1]), island36: stock(c[2]), island52: stock(c[3]) }; },
+    'countertops': function (c) { return c[0] && { code: c[0], counter: stock(c[1]), island36: stock(c[2]), island52: stock(c[3]), name: c[4] || '' }; },
     'baseboards':  function (c) { return c[0] && { code: c[0], name: c[1] || '', t: c[2] || '', h: c[3] || '', L: c[4] || '', inStock: stock(c[5]), side: list(c[6]) }; },
     'wall panels': function (c) { var p = list(c[2]); return c[0] && { code: c[0], card: file(c[1]) || p[0] || c[0], photos: p.length ? p : [file(c[1]) || c[0]], inStock: stock(c[3]) }; },
     'shower panels': function (c) { return (c[1] || c[2]) && { name: c[0] || '', card: file(c[1]) || file(c[2]), large: file(c[2]) || file(c[1]), inStock: stock(c[3]) }; },
