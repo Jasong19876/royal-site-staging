@@ -720,3 +720,5 @@ form .grid.g2 { gap: 0 24px; }
 
 /* auto-updated counts (data-count) always stay inline with their text */
 [data-count], .fact span[data-count] { display: inline; margin: 0; font: inherit; color: inherit; }
+
+.form-status .form-why { display: inline-block; margin-top: 4px; color: var(--muted); font-size: 12px; }

@@ -51,7 +51,7 @@ var SIZE_BY_TOPIC = {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) { return r.json().catch(function () { return { message: 'HTTP ' + r.status }; }).then(function (j) { return { ok: r.ok, j: j }; }); }, function (e) { throw new Error('Could not reach the mail service (' + (e && e.message || 'network') + ')'); })
         .then(function (res) {
           if (res.ok && String(res.j.success) === 'true') {
             form.reset();
@@ -63,8 +63,15 @@ var SIZE_BY_TOPIC = {
         })
         .catch(function (err) {
           var m = String(err && err.message || '');
-          say(/email/i.test(m) ? 'That email address doesn’t look right. Please check it and try again.'
+          if (window.console) console.error('Contact form: the mail service said:', m);
+          say(/email/i.test(m) && !/activat/i.test(m) ? 'That email address doesn’t look right. Please check it and try again.'
             : 'Sorry, that didn’t send. Please try again in a moment, or call us at 209-618-9999.', 'err');
+          // show the mail service's own reason in small print, so a problem can be reported and fixed
+          if (m && m !== 'failed') {
+            var why = document.createElement('small'); why.className = 'form-why';
+            why.textContent = 'Details: ' + m.replace(/<[^>]*>/g, '').slice(0, 200);
+            status.appendChild(document.createElement('br')); status.appendChild(why);
+          }
         })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });
