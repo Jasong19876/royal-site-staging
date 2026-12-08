@@ -722,3 +722,6 @@ form .grid.g2 { gap: 0 24px; }
 [data-count], .fact span[data-count] { display: inline; margin: 0; font: inherit; color: inherit; }
 
 .form-status .form-why { display: inline-block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+.form-status .form-mailto { display: inline-block; margin: 10px 6px 4px 0; padding: 9px 18px; font-size: 14px; }
+.form-status.err a:not(.btn) { color: inherit; font-weight: 600; white-space: nowrap; }
