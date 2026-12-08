@@ -28,6 +28,11 @@ var SIZE_BY_TOPIC = {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.elements._honey && form.elements._honey.value) return;     // bots fill the hidden field
+      // browsers accept "a@2" as an email; our mail service doesn't, so ask for a full address up front
+      var em = form.elements.email;
+      if (em && !em._fixHooked) { em._fixHooked = 1; em.addEventListener('input', function () { em.setCustomValidity(''); }); }
+      if (em) em.setCustomValidity(em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())
+        ? 'Please enter a full email address, like name@example.com' : '');
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
       var data = {};
@@ -56,7 +61,11 @@ var SIZE_BY_TOPIC = {
             throw new Error(res.j && res.j.message || 'failed');
           }
         })
-        .catch(function () { say('Sorry, that didn’t send. Please try again in a moment.', 'err'); })
+        .catch(function (err) {
+          var m = String(err && err.message || '');
+          say(/email/i.test(m) ? 'That email address doesn’t look right. Please check it and try again.'
+            : 'Sorry, that didn’t send. Please try again in a moment, or call us at 209-618-9999.', 'err');
+        })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });
   });
