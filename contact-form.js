@@ -14,6 +14,30 @@ var SIZE_BY_TOPIC = {
 
 (function () {
   var ENDPOINT = 'https://formsubmit.co/ajax/4742b4d9d8a957973925b75795bfdc4d';   // messages go to the company inbox
+  var PLAIN = ENDPOINT.replace('/ajax/', '/');                                      // same inbox, regular form post
+
+  /* Backup: if the background send can't connect (ad blocker, network filter, service hiccup),
+     send the regular way. The browser goes to FormSubmit for a moment and comes back with ?sent=1 */
+  function sendPlain(data) {
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = PLAIN; f.style.display = 'none';
+    var back = location.href.split('#')[0].replace(/[?&]sent=1/, '');
+    data._next = back + (back.indexOf('?') < 0 ? '?' : '&') + 'sent=1#sent';
+    Object.keys(data).forEach(function (k) {
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = data[k]; f.appendChild(i);
+    });
+    document.body.appendChild(f); f.submit();
+  }
+
+  /* back from a regular send: say thanks */
+  if (/[?&]sent=1/.test(location.search)) {
+    var first = document.querySelector('form[data-contact] .form-status');
+    if (first) {
+      first.textContent = 'Thanks! Your message was sent. We’ll get back to you soon.'; first.className = 'form-status ok';
+      first.id = 'sent'; setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 300);
+    }
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]sent=1/, '').replace(/^&/, '?'));
+  }
 
   document.querySelectorAll('form[data-contact]').forEach(function (form) {
     var status = form.querySelector('.form-status');
@@ -63,6 +87,7 @@ var SIZE_BY_TOPIC = {
         })
         .catch(function (err) {
           var m = String(err && err.message || '');
+          if (/Could not reach/.test(m)) { btn.textContent = 'Sending…'; sendPlain(data); return 'plain'; }
           if (window.console) console.error('Contact form: the mail service said:', m);
           say(/email/i.test(m) && !/activat/i.test(m) ? 'That email address doesn’t look right. Please check it and try again.'
             : 'Sorry, that didn’t send. Please try again in a moment, or call us at 209-618-9999.', 'err');
@@ -73,7 +98,7 @@ var SIZE_BY_TOPIC = {
             status.appendChild(document.createElement('br')); status.appendChild(why);
           }
         })
-        .then(function () { btn.disabled = false; btn.textContent = label; });
+        .then(function (how) { if (how !== 'plain') { btn.disabled = false; btn.textContent = label; } });
     });
   });
 })();
